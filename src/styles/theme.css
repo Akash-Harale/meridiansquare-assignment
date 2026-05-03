@@ -1,0 +1,457 @@
+/**
+ * MeridianSquare Bootstrap Theme
+ * ================================
+ * SINGLE SOURCE OF TRUTH for all design tokens.
+ *
+ * GOVERNANCE RULES:
+ *  1. All color/spacing/typography decisions live here — nowhere else.
+ *  2. Do NOT add one-off styles in component files.
+ *  3. This file maps 1:1 to the Figma token library maintained by the UI designer.
+ *  4. To support white-label: swap this file only. All Bootstrap classes inherit automatically.
+ *  5. Use CSS custom properties (--ms-*) for any value not natively overridable via Bootstrap vars.
+ *
+ * Figma → Bootstrap variable mapping:
+ *  Figma "Primary/600"       → --bs-primary / $primary (maps to #1B3A6B)
+ *  Figma "Neutral/50"        → --bs-body-bg            (#F8F9FB)
+ *  Figma "Surface/Card"      → --ms-card-bg            (#FFFFFF)
+ *  Figma "Text/Primary"      → --bs-body-color          (#1A1F2E)
+ *  Figma "Text/Muted"        → --bs-secondary-color     (#6B7280)
+ *  Figma "Accent/Success"    → --bs-success             (#1D7A4E)
+ *  Figma "Border/Default"    → --bs-border-color        (#E2E6ED)
+ */
+
+/* ── Bootstrap variable overrides ── */
+:root {
+  /* Brand palette */
+  --bs-primary:          #1B3A6B;
+  --bs-primary-rgb:      27, 58, 107;
+  --bs-secondary:        #4A6FA5;
+  --bs-secondary-rgb:    74, 111, 165;
+  --bs-success:          #1D7A4E;
+  --bs-success-rgb:      29, 122, 78;
+  --bs-danger:           #C0392B;
+  --bs-warning:          #D4860A;
+  --bs-info:             #2980B9;
+  --bs-light:            #F8F9FB;
+  --bs-dark:             #1A1F2E;
+
+  /* Body */
+  --bs-body-bg:          #F8F9FB;
+  --bs-body-color:       #1A1F2E;
+  --bs-body-font-family: 'Georgia', 'Times New Roman', serif; /* editorial serif for body */
+  --bs-body-font-size:   0.9375rem;
+  --bs-body-line-height: 1.6;
+
+  /* Typography scale */
+  --bs-font-sans-serif:  'Helvetica Neue', Arial, sans-serif; /* UI labels, nav, buttons */
+  --bs-headings-font-family: 'Georgia', 'Times New Roman', serif;
+  --bs-headings-font-weight: 600;
+  --bs-headings-color:       #1A1F2E;
+
+  /* Border */
+  --bs-border-color:     #E2E6ED;
+  --bs-border-radius:    0.25rem;
+  --bs-border-radius-lg: 0.375rem;
+
+  /* Link */
+  --bs-link-color:       #1B3A6B;
+  --bs-link-hover-color: #122850;
+
+  /* Card */
+  --bs-card-bg:          #FFFFFF;
+  --bs-card-border-color: #E2E6ED;
+  --bs-card-cap-bg:      #F4F6F9;
+
+  /* Form */
+  --bs-input-bg:                #FFFFFF;
+  --bs-input-border-color:      #CED4DA;
+  --bs-input-focus-border-color:#1B3A6B;
+  --bs-input-focus-box-shadow:  0 0 0 0.2rem rgba(27, 58, 107, 0.15);
+
+  /* Button primary */
+  --bs-btn-font-family:         'Helvetica Neue', Arial, sans-serif;
+  --bs-btn-font-weight:         500;
+  --bs-btn-border-radius:       0.25rem;
+
+  /* ── MeridianSquare-specific tokens (prefix --ms-) ── */
+  --ms-navbar-bg:           #FFFFFF;
+  --ms-navbar-border:       1px solid #E2E6ED;
+  --ms-navbar-height:       64px;
+  --ms-sidebar-width:       280px;
+  --ms-card-shadow:         0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --ms-card-shadow-hover:   0 4px 12px rgba(0,0,0,0.10), 0 2px 4px rgba(0,0,0,0.06);
+  --ms-section-gap:         3rem;
+  --ms-badge-font-size:     0.6875rem;
+  --ms-table-header-bg:     #F4F6F9;
+  --ms-financial-positive:  #1D7A4E;
+  --ms-financial-negative:  #C0392B;
+  --ms-financial-neutral:   #4A6FA5;
+
+  /* Z-index scale */
+  --ms-z-navbar:    100;
+  --ms-z-dropdown:  200;
+  --ms-z-modal:     300;
+  --ms-z-toast:     400;
+}
+
+/* ── Global resets aligned with institutional tone ── */
+body {
+  background-color: var(--bs-body-bg);
+  color: var(--bs-body-color);
+  font-family: var(--bs-body-font-family);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* All UI chrome (nav, labels, buttons) uses sans-serif */
+.navbar,
+.btn,
+label,
+.form-label,
+.badge,
+.nav,
+.breadcrumb,
+.pagination,
+small,
+.small,
+.text-muted,
+.card-header,
+th {
+  font-family: var(--bs-font-sans-serif);
+}
+
+/* Headings use serif for editorial gravitas */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: var(--bs-headings-font-family);
+  color: var(--bs-headings-color);
+}
+
+/* Anchor consistency */
+a {
+  color: var(--bs-link-color);
+  text-decoration: none;
+}
+a:hover {
+  color: var(--bs-link-hover-color);
+  text-decoration: underline;
+}
+
+/* ── Bootstrap component overrides ── */
+
+/* Navbar */
+.navbar {
+  height: var(--ms-navbar-height);
+  background-color: var(--ms-navbar-bg) !important;
+  border-bottom: var(--ms-navbar-border);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+.navbar-brand {
+  font-family: var(--bs-font-sans-serif);
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: -0.01em;
+  color: var(--bs-primary) !important;
+}
+
+/* Cards */
+.card {
+  box-shadow: var(--ms-card-shadow);
+  border: 1px solid var(--bs-card-border-color);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.card:hover {
+  box-shadow: var(--ms-card-shadow-hover);
+}
+.card-header {
+  background-color: var(--bs-card-cap-bg);
+  border-bottom: 1px solid var(--bs-border-color);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--bs-body-color);
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+  color: #FFFFFF;
+}
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: #122850;
+  border-color: #122850;
+  color: #FFFFFF;
+}
+.btn-outline-primary {
+  color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+.btn-outline-primary:hover {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+
+/* Form controls */
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--bs-input-focus-border-color);
+  box-shadow: var(--bs-input-focus-box-shadow);
+}
+.form-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #374151;
+  margin-bottom: 0.35rem;
+}
+
+/* Badges */
+.badge {
+  font-size: var(--ms-badge-font-size);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  padding: 0.3em 0.6em;
+}
+
+/* Tables */
+.table thead th {
+  background-color: var(--ms-table-header-bg);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6B7280;
+  border-bottom: 2px solid var(--bs-border-color);
+}
+
+/* Alerts — more institutional */
+.alert {
+  border-radius: var(--bs-border-radius);
+  border-left-width: 4px;
+  font-size: 0.875rem;
+}
+
+/* Dividers */
+.divider-text {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--bs-secondary-color);
+  font-size: 0.8125rem;
+}
+.divider-text::before,
+.divider-text::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--bs-border-color);
+}
+
+/* Auth card centering */
+.auth-wrapper {
+  min-height: 100vh;
+  background-color: var(--bs-body-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+}
+
+/* Property grid layout */
+.property-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Financial highlight row */
+.financial-highlight {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.financial-highlight__label {
+  font-family: var(--bs-font-sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6B7280;
+}
+.financial-highlight__value {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--bs-body-color);
+  font-family: 'Helvetica Neue', Arial, monospace;
+}
+.financial-highlight__value--positive {
+  color: var(--ms-financial-positive);
+}
+.financial-highlight__value--negative {
+  color: var(--ms-financial-negative);
+}
+
+/* OTP input group */
+.otp-input {
+  width: 52px !important;
+  height: 56px;
+  text-align: center;
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-family: 'Helvetica Neue', Arial, monospace;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.otp-input:focus {
+  border-color: var(--bs-primary);
+  box-shadow: var(--bs-input-focus-box-shadow);
+  outline: none;
+}
+
+/* Step indicator */
+.step-indicator {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 2rem;
+}
+.step-indicator__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+.step-indicator__circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-family: var(--bs-font-sans-serif);
+  border: 2px solid var(--bs-border-color);
+  background: #fff;
+  color: #9CA3AF;
+  position: relative;
+  z-index: 1;
+}
+.step-indicator__circle--active {
+  border-color: var(--bs-primary);
+  background: var(--bs-primary);
+  color: #fff;
+}
+.step-indicator__circle--done {
+  border-color: var(--bs-success);
+  background: var(--bs-success);
+  color: #fff;
+}
+.step-indicator__label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  font-family: var(--bs-font-sans-serif);
+  letter-spacing: 0.03em;
+  color: #9CA3AF;
+  margin-top: 0.4rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.step-indicator__label--active {
+  color: var(--bs-primary);
+}
+.step-indicator__connector {
+  flex: 1;
+  height: 2px;
+  background: var(--bs-border-color);
+  margin-top: -1rem;
+}
+.step-indicator__connector--done {
+  background: var(--bs-success);
+}
+
+/* Filter panel */
+.filter-panel {
+  background: #FFFFFF;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--bs-border-radius-lg);
+  padding: 1.25rem;
+}
+.filter-panel__title {
+  font-family: var(--bs-font-sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6B7280;
+  margin-bottom: 1rem;
+}
+
+/* Utility: no-select for financial figures */
+.font-mono {
+  font-family: 'Helvetica Neue', Arial, monospace;
+}
+
+/* Page section spacing */
+.page-section {
+  padding: var(--ms-section-gap) 0;
+}
+
+/* Skeleton loader */
+@keyframes shimmer {
+  0%   { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #F0F2F5 25%, #E8EBF0 50%, #F0F2F5 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: var(--bs-border-radius);
+}
+
+/* Toast / notification micro-component */
+.ms-toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: var(--ms-z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+.ms-toast {
+  pointer-events: auto;
+  min-width: 280px;
+  border-left: 4px solid var(--bs-primary);
+  border-radius: var(--bs-border-radius);
+  font-size: 0.875rem;
+  font-family: var(--bs-font-sans-serif);
+  animation: slideInRight 0.25s ease-out;
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+/* ── Responsive adjustments ── */
+@media (max-width: 767.98px) {
+  .property-grid {
+    grid-template-columns: 1fr;
+  }
+  .auth-wrapper {
+    justify-content: flex-start;
+    padding-top: 3rem;
+  }
+}
